@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>💜 Invitation Mobile</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{
+height:100dvh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:radial-gradient(circle at top,#f3e6ff,#b366ff,#6a0dad);
+touch-action:manipulation;
+}
+.container{text-align:center;padding:20px;width:100%;max-width:420px}
+h1{color:#fff;font-size:clamp(26px,6vw,36px);margin-bottom:14px}
+.subtitle{color:#fff;font-size:clamp(20px,5vw,26px);margin-bottom:28px}
+.buttons{display:flex;justify-content:center;gap:40px;align-items:center;min-height:90px}
+button{
+border:none;border-radius:18px;font-weight:bold;
+padding:14px 28px;font-size:22px;cursor:pointer;
+}
+#yes{background:#fff;color:#6a0dad}
+#no{background:#ff2d2d;color:#fff;position:relative;z-index:99999}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>💜 განსაკუთრებული მოწვევა 💜</h1>
+<div class="subtitle">წამოხვალ ჩემთან ერთად პაემანზე? 🤔</div>
+<div class="buttons">
+<button id="yes">კი</button>
+<button id="no">არა</button>
+</div>
+</div>
+
+<script>
+const yesBtn=document.getElementById('yes');
+const noBtn=document.getElementById('no');
+let yesSize=22;
+
+function moveNo(){
+  const yesRect = yesBtn.getBoundingClientRect();
+
+  let x, y;
+  let safe = false;
+
+  while(!safe){
+    x = 10 + Math.random() * (window.innerWidth - 120);
+    y = 10 + Math.random() * (window.innerHeight - 80);
+
+    const noWidth = 100;
+    const noHeight = 60;
+
+    safe =
+      x + noWidth < yesRect.left - 50 ||
+      x > yesRect.right + 50 ||
+      y + noHeight < yesRect.top - 50 ||
+      y > yesRect.bottom + 50;
+  }
+
+  noBtn.style.position='fixed';
+  noBtn.style.left=x+'px';
+  noBtn.style.top=y+'px';
+  noBtn.style.zIndex='99999';
+
+  yesSize += 18;
+  yesBtn.style.fontSize=Math.min(yesSize,180)+'px';
+}
+
+noBtn.addEventListener('pointerenter',moveNo);
+noBtn.addEventListener('touchstart',(e)=>{e.preventDefault();moveNo();},{passive:false});
+
+yesBtn.addEventListener('click',()=>{
+ const audio=new Audio('dd.mp3');
+ audio.play().catch(()=>{});
+
+ document.body.innerHTML=`
+ <div style="height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:white;background:radial-gradient(circle,#f3e6ff,#b366ff,#6a0dad)">
+ <h1 style="font-size:min(14vw,64px)">💜 მასეც ვიცოდი 💜 😉</h1>
+ <p style="font-size:min(7vw,34px);padding:0 20px">✨ კარგი, შაბათს <b>13:00</b> მზად იყავი ✨</p>
+ </div>`;
+
+ for(let i=0;i<180;i++){
+   setTimeout(()=>{
+     const s=document.createElement('div');
+     s.innerHTML='✦';
+     s.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:-10px;color:white;font-size:${4+Math.random()*5}px;pointer-events:none`;
+     document.body.appendChild(s);
+     const d=5000+Math.random()*5000;
+     s.animate(
+      [{transform:'translateY(0)',opacity:0},{opacity:1,offset:.1},{transform:`translateY(${window.innerHeight+50}px)`,opacity:0}],
+      {duration:d,easing:'linear'}
+     );
+     setTimeout(()=>s.remove(),d);
+   },i*50);
+ }
+});
+</script>
+</body>
+</html>
